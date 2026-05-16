@@ -1,10 +1,11 @@
 export const NAV_LINKS = [
   ["About", "#about"],
-  ["EV Charging", "#ev"],
-  ["IoT Systems", "#iot"],
-  ["Web & App", "#apps"],
-  ["QA Automation", "#qa"],
-  ["Architecture", "#arch"],
+  ["EV", "#ev"],
+  ["IoT", "#iot"],
+  ["Arch", "#arch"],
   ["Cloud", "#cloud"],
+  ["Apps", "#apps"],
+  ["QA", "#qa"],
+  ["Stack", "#stack"],
   ["Contact", "#contact"],
 ];

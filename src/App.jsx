@@ -300,6 +300,8 @@ function ArchDiagram({ isMobile = false }) {
 
 function Nav({ isMobile }) {
   const [scrolled, setScrolled] = useState(false);
+  const primaryLinks = NAV_LINKS.filter(([label]) => label !== "Contact");
+  const contactLink = NAV_LINKS.find(([label]) => label === "Contact");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -313,12 +315,13 @@ function Nav({ isMobile }) {
         position: "fixed",
         inset: "0 0 auto 0",
         zIndex: 50,
-        padding: isMobile ? "12px 16px" : "16px 5vw",
-        background: scrolled ? "rgba(4,17,31,0.84)" : "transparent",
+        padding: isMobile ? "10px 14px" : "16px 5vw",
+        background: scrolled ? "rgba(4,17,31,0.88)" : "rgba(4,17,31,0.2)",
         backdropFilter: scrolled ? "blur(22px)" : "none",
         borderBottom: scrolled
           ? `1px solid ${TOKENS.border}`
           : "1px solid transparent",
+        boxShadow: scrolled ? "0 14px 40px rgba(0,0,0,0.24)" : "none",
         transition: "all 0.35s ease",
       }}
     >
@@ -327,60 +330,109 @@ function Nav({ isMobile }) {
           maxWidth: 1220,
           margin: "0 auto",
           display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          gap: isMobile ? 10 : 20,
-          alignItems: isMobile ? "stretch" : "center",
+          flexDirection: "row",
+          gap: isMobile ? 10 : 18,
+          alignItems: "center",
           justifyContent: "space-between",
+          minWidth: 0,
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 14,
+            gap: 10,
+            minWidth: isMobile ? 92 : 170,
+            flexShrink: 0,
           }}
         >
           <span
-            style={{ color: TOKENS.green, fontSize: 11, letterSpacing: 1.6 }}
+            style={{
+              width: 9,
+              height: 9,
+              borderRadius: "50%",
+              background: TOKENS.green,
+              boxShadow: `0 0 18px ${TOKENS.green}`,
+              flexShrink: 0,
+            }}
+          />
+          <span
+            style={{
+              color: TOKENS.text,
+              fontSize: isMobile ? 13 : 14,
+              fontWeight: 800,
+              letterSpacing: 0,
+              whiteSpace: "nowrap",
+            }}
           >
-            LIVE FOR HIRING
+            Connie
           </span>
+          {!isMobile && (
+            <span
+              style={{
+                color: TOKENS.green,
+                fontSize: 10,
+                letterSpacing: 1.3,
+                fontFamily: "'JetBrains Mono', monospace",
+                whiteSpace: "nowrap",
+              }}
+            >
+              OPEN TO WORK
+            </span>
+          )}
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: 10,
+            gap: isMobile ? 6 : 8,
             overflowX: "auto",
-            paddingBottom: isMobile ? 2 : 0,
+            padding: isMobile ? "2px 0" : 0,
+            minWidth: 0,
+            flex: 1,
+            justifyContent: isMobile ? "flex-start" : "center",
           }}
         >
-          {NAV_LINKS.map(([label, href]) => {
-            const accent = label === "Contact";
-            return (
-              <a
-                key={href}
-                href={href}
-                style={{
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  color: accent ? TOKENS.cyan : TOKENS.soft,
-                  fontSize: 12,
-                  letterSpacing: 0.4,
-                  border: accent
-                    ? `1px solid ${TOKENS.border}`
-                    : "1px solid transparent",
-                  borderRadius: 999,
-                  padding: "8px 14px",
-                  background: accent ? "rgba(103,232,249,0.08)" : "transparent",
-                }}
-              >
-                {label}
-              </a>
-            );
-          })}
+          {primaryLinks.map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              style={{
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+                color: TOKENS.soft,
+                fontSize: isMobile ? 11 : 12,
+                letterSpacing: 0.2,
+                border: "1px solid rgba(255,255,255,0.06)",
+                borderRadius: 999,
+                padding: isMobile ? "7px 10px" : "8px 12px",
+                background: "rgba(255,255,255,0.025)",
+              }}
+            >
+              {label}
+            </a>
+          ))}
         </div>
+
+        {contactLink && (
+          <a
+            href={contactLink[1]}
+            style={{
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+              color: TOKENS.cyan,
+              fontSize: isMobile ? 11 : 12,
+              fontWeight: 700,
+              border: `1px solid ${TOKENS.border}`,
+              borderRadius: 999,
+              padding: isMobile ? "8px 11px" : "9px 14px",
+              background: "rgba(103,232,249,0.08)",
+              flexShrink: 0,
+            }}
+          >
+            Contact
+          </a>
+        )}
       </div>
     </nav>
   );
