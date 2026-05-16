@@ -1,0 +1,15 @@
+export const TOKENS = {
+  bg: "#04111f",
+  panel: "rgba(9, 24, 40, 0.78)",
+  panelSolid: "#081525",
+  border: "rgba(103, 232, 249, 0.12)",
+  text: "#f4fbff",
+  soft: "#88aeca",
+  muted: "#4f7290",
+  cyan: "#67e8f9",
+  green: "#7ef7a5",
+  gold: "#f7d774",
+  blue: "#7cc8ff",
+  violet: "#b999ff",
+  red: "#ff7d7d",
+};
