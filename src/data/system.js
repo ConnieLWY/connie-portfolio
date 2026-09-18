@@ -2,6 +2,7 @@ export const STACK = [
   { name: "React", group: "Frontend" },
   { name: "React Native", group: "Mobile" },
   { name: "Python", group: "Backend" },
+  { name: "Node.js", group: "Backend" },
   { name: "FastAPI", group: "Backend" },
   { name: "Flask", group: "Backend" },
   { name: "Django", group: "Backend" },

@@ -565,6 +565,7 @@ function Hero({ isTablet, isMobile }) {
                   "Full stack software for web, mobile, and backend systems",
                   "React interfaces connected to real production APIs",
                   "Python backend services with FastAPI, Flask, and Django",
+                  "Backend development with Node.js",
                 ]}
               />
             </div>
@@ -578,7 +579,7 @@ function Hero({ isTablet, isMobile }) {
                 lineHeight: 1.9,
               }}
             >
-              Full stack software engineer working across React, Python backend
+              Full stack software engineer working across React, Python and Node.js backend
               services, payment integrations, cloud infrastructure, and
               production platforms for web and mobile products.
             </p>
@@ -611,6 +612,7 @@ function Hero({ isTablet, isMobile }) {
                 "Full Stack Software",
                 "Web & Mobile Apps",
                 "Python Backend",
+                "Node.js Backend",
                 "Payments & Cloud",
               ].map((item) => (
                 <FeatureChip key={item} text={item} />
@@ -811,6 +813,7 @@ function About({ isTablet, isMobile }) {
       items: [
         "React and React Native applications",
         "Python backend services with FastAPI, Flask, and Django",
+        "Node.js backend development",
         "Admin dashboards, APIs, and internal tools",
       ],
     },
@@ -834,9 +837,9 @@ function About({ isTablet, isMobile }) {
     },
     {
       eyebrow: "Backend",
-      title: "Python Services",
+      title: "Python & Node.js",
       detail:
-        "API and business logic layers built with FastAPI, Flask, and Django.",
+        "Backend development with Python and Node.js, including Python API and business logic layers built with FastAPI, Flask, and Django.",
       color: TOKENS.gold,
     },
     {
@@ -953,7 +956,7 @@ function About({ isTablet, isMobile }) {
                   maxWidth: 620,
                 }}
               >
-                My work spans React apps, Python backend services, IoT
+                My work spans React apps, Python and Node.js backend services, IoT
                 integrations, payment gateway integration, cloud deployment,
                 and operational tooling for systems that need to be usable,
                 observable, and reliable in production.
